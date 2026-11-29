@@ -13,7 +13,12 @@ export const TONE_STYLE: Record<Tone, { width: number; opacity: number }> = {
 export default function Sketch({ drawings }: { drawings: Drawing[] }) {
     return drawings.map((drawing, index) => (
         <g key={index}>
-            {drawing.fill && <path d={drawing.fill} className="fill-parchment stroke-none" />}
+            {drawing.fill && (
+                <path
+                    d={drawing.fill}
+                    className="fill-[var(--sketch-ground,var(--color-parchment))] stroke-none"
+                />
+            )}
             {drawing.strokes.map((stroke, strokeIndex) =>
                 stroke.d ? (
                     <path
