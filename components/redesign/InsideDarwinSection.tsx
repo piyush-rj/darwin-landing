@@ -10,7 +10,14 @@ import {
     useTransform,
 } from "motion/react";
 import * as m from "motion/react-m";
-import { type RefObject, useEffect, useLayoutEffect, useRef, useState } from "react";
+import {
+    type RefObject,
+    useEffect,
+    useLayoutEffect,
+    useRef,
+    useState,
+    useSyncExternalStore,
+} from "react";
 
 import { MOCK_HEIGHT, MOCK_SCENES, MOCK_WIDTH } from "./inside-darwin/playgroundBoard";
 import PlaygroundMock from "./inside-darwin/PlaygroundMock";
@@ -183,17 +190,24 @@ function stageScale() {
     return Math.min(((width - 32) / MOCK_WIDTH) * 1.15, (height * 0.38) / MOCK_HEIGHT);
 }
 
+const SERVER_STAGE_SCALE = 0.6;
+
+let measuredStage: { width: number; scale: number } | null = null;
+
+function measuredStageScale() {
+    const width = window.innerWidth;
+    const onlyBrowserBarMoved = measuredStage?.width === width && width < DESKTOP_MIN_WIDTH;
+    if (!measuredStage || !onlyBrowserBarMoved) measuredStage = { width, scale: stageScale() };
+    return measuredStage.scale;
+}
+
+function subscribeToResize(onChange: () => void) {
+    window.addEventListener("resize", onChange);
+    return () => window.removeEventListener("resize", onChange);
+}
+
 function useStageScale() {
-    const [scale, setScale] = useState(0.6);
-
-    useLayoutEffect(() => {
-        const update = () => setScale(stageScale());
-        update();
-        window.addEventListener("resize", update);
-        return () => window.removeEventListener("resize", update);
-    }, []);
-
-    return scale;
+    return useSyncExternalStore(subscribeToResize, measuredStageScale, () => SERVER_STAGE_SCALE);
 }
 
 export default function InsideDarwinSection() {
@@ -243,12 +257,12 @@ export default function InsideDarwinSection() {
                 className="relative"
                 style={{ height: `calc(100vh + ${FEATURES.length * SCROLL_PER_POINT_VH}vh)` }}
             >
-                <div className="sticky top-0 flex h-screen items-center px-4 md:px-8">
+                <div className="sticky top-0 flex h-screen items-start px-4 pt-24 md:items-center md:px-8 md:pt-0">
                     <div className="mx-auto grid w-full max-w-page grid-cols-[minmax(0,1fr)] gap-6 md:grid-cols-[minmax(0,0.42fr)_minmax(0,0.58fr)] md:items-stretch md:gap-x-12 lg:gap-x-20">
                         <div className="md:col-start-2 md:row-start-1">
                             <div style={{ height: MOCK_HEIGHT * scale }}>
                                 <div
-                                    className="origin-top-left will-change-transform"
+                                    className="origin-top-left"
                                     style={{ width: MOCK_WIDTH, transform: `scale(${scale})` }}
                                 >
                                     <PlaygroundMock scene={MOCK_SCENES[active]} />
