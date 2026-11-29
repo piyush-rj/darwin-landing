@@ -263,7 +263,7 @@ function SourceTabs({ active }: { active: IssueSource }) {
                 );
             })}
             <Link
-                href="/how-it-works"
+                href="/how"
                 className="ml-auto flex items-center gap-2 bg-snow/8 px-3.5 text-[13px] text-snow transition-colors hover:bg-snow/14 max-md:hidden"
             >
                 How it works

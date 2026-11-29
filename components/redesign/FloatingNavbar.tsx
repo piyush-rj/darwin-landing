@@ -9,7 +9,7 @@ import { DarwinBlockLogo } from "@/components/logo/DarwinBlockLogo";
 import WaitlistPill from "./WaitlistPill";
 
 const NAV_LINKS = [
-    { label: "How it works", href: "/how-it-works" },
+    { label: "How it works", href: "/how" },
     { label: "Why Darwin", href: "/why" },
     { label: "Team", href: "/team" },
 ];

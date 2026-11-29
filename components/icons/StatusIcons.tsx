@@ -20,6 +20,8 @@ export const InReviewStatusIcon = createIcon(InReviewGlyph);
 
 export const OffBoardStatusIcon = createIcon(OffBoardGlyph);
 
+export const PrRaisedStatusIcon = createIcon(PrRaisedGlyph);
+
 export const QueuedStatusIcon = createIcon(QueuedGlyph);
 
 const STROKE = 1.5;
@@ -54,6 +56,7 @@ const CHECK = "M5.75 8.25 L7.2 9.65 L10.3 6.25";
 const CROSS = "M6 6 L10 10 M10 6 L6 10";
 const SLASH = "M6 6 L10 10";
 const HOLD = "M6.6 5.8 L6.6 10.2 M9.4 5.8 L9.4 10.2";
+const PULL_REQUEST_MARK = "M6 6.6 V9.4 M10 9.4 V7.1 Q10 5.6 8.5 5.6 H7.6";
 const CHANGESET = "M5.8 6.7 H10.2 M5.8 9.3 H8.9";
 
 function StatusGlyph({
@@ -84,6 +87,20 @@ function TodoGlyph(props: IconBaseProps) {
     return (
         <StatusGlyph {...props}>
             <rect {...token} />
+        </StatusGlyph>
+    );
+}
+
+function PrRaisedGlyph(props: IconBaseProps) {
+    return (
+        <StatusGlyph {...props}>
+            <rect {...solidToken} />
+            <g {...mark} stroke="white" strokeWidth={1}>
+                <circle cx={6} cy={5.6} r={1} />
+                <circle cx={6} cy={10.4} r={1} />
+                <circle cx={10} cy={10.4} r={1} />
+                <path d={PULL_REQUEST_MARK} />
+            </g>
         </StatusGlyph>
     );
 }

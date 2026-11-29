@@ -23,7 +23,7 @@ const LINK_COLUMNS = [
     {
         heading: "Product",
         links: [
-            { label: "How it works", href: "/how-it-works" },
+            { label: "How it works", href: "/how" },
             { label: "Integrations", href: "/integrations" },
             { label: "Pricing", href: "/#pricing" },
         ],

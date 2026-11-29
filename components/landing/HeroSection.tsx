@@ -47,7 +47,7 @@ export default function HeroSection() {
                     title="Darwin ships the fix that passes"
                     action={
                         <Link
-                            href="/how-it-works"
+                            href="/how"
                             className={cn(
                                 PANEL_ACTION,
                                 "inline-flex items-center rounded-full bg-stone-950 font-medium tracking-[-0.01em] text-paper transition-colors hover:bg-stone-800",

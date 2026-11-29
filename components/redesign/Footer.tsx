@@ -8,7 +8,7 @@ const COLUMNS = [
     {
         heading: "Darwin",
         links: [
-            { label: "How it works", href: "/how-it-works" },
+            { label: "How it works", href: "/how" },
             { label: "Why Darwin", href: "/why" },
             { label: "Team", href: "/team" },
             { label: "Changelog", href: "/changelog" },

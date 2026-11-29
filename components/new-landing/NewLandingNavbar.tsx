@@ -13,7 +13,7 @@ import WaitlistNavForm from "@/components/new-landing/WaitlistNavForm";
 import { cn } from "@/lib/utils";
 
 const NAV_LINKS: NavLink[] = [
-    { label: "How it works", href: "/how-it-works" },
+    { label: "How it works", href: "/how" },
     { label: "Why Darwin", href: "/why" },
     { label: "Team", href: "/team" },
 ];
