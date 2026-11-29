@@ -110,16 +110,20 @@ export default function BacklogGlobeSection() {
                 <IssueGlobe focus={issue} frozen={frozen} className="absolute inset-0 h-auto" />
 
                 <div className="pointer-events-none relative z-10 mx-auto max-w-[760px] text-center">
+                    <div
+                        aria-hidden
+                        className="absolute -inset-x-24 -inset-y-16 bg-[radial-gradient(ellipse_at_center,var(--color-paper)_38%,transparent_72%)]"
+                    />
                     <FadeIn>
                         <h2
                             id="backlog-title"
-                            className="mx-auto max-w-[14ch] text-[clamp(36px,4.4vw,60px)] leading-[1.02] font-medium tracking-[-0.05em] text-balance text-stone-950"
+                            className="relative mx-auto max-w-[14ch] text-[clamp(36px,4.4vw,60px)] leading-[1.02] font-medium tracking-[-0.05em] text-balance text-stone-950 [text-shadow:0_0_2px_var(--color-paper),0_0_6px_var(--color-paper),0_0_14px_var(--color-paper),0_0_28px_var(--color-paper)]"
                         >
                             Your backlog grows faster than you ship
                         </h2>
                     </FadeIn>
                     <FadeIn delay={0.12}>
-                        <p className="mx-auto mt-6 max-w-[46ch] text-[clamp(15px,1.15vw,16px)] leading-[1.55] text-stone-600">
+                        <p className="relative mx-auto mt-6 max-w-[46ch] text-[clamp(15px,1.15vw,16px)] leading-[1.55] text-stone-700 [text-shadow:0_0_2px_var(--color-paper),0_0_5px_var(--color-paper),0_0_10px_var(--color-paper),0_0_18px_var(--color-paper)]">
                             Most of a backlog is small, well-understood work: a broken filter, a
                             flaky sign-in, an export that drops a row. Each one waits weeks for an
                             engineer, a context switch and a review, until{" "}
