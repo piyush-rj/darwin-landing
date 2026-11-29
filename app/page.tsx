@@ -22,7 +22,7 @@ export default function Home() {
                     </PerforatedEdge>
                     <InsideDarwinSection />
                     <ControlSection />
-                    <PerforatedEdge sides={["top"]}>
+                    <PerforatedEdge sides={["top", "bottom"]}>
                         <StackSecuritySection />
                     </PerforatedEdge>
                     <div
