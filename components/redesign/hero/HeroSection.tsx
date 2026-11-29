@@ -9,10 +9,10 @@ import MosaicPainting from "./MosaicPainting";
 import { SolidTicketButton, TicketBridge } from "./TicketButtons";
 import WatchItWorkButton from "./WatchItWorkButton";
 
-const EASE_OUT = [0.22, 1, 0.36, 1] as const;
-const UNROLL = [0.65, 0, 0.25, 1] as const;
-const BAND_HIDDEN = "inset(0% 0% 100% 0%)";
-const LINE_HIDDEN = "translateY(105%)";
+export const EASE_OUT = [0.22, 1, 0.36, 1] as const;
+export const UNROLL = [0.65, 0, 0.25, 1] as const;
+export const BAND_HIDDEN = "inset(0% 0% 100% 0%)";
+export const LINE_HIDDEN = "translateY(105%)";
 
 const HEADLINE_LINES = ["Issues in.", "Pull requests out."];
 

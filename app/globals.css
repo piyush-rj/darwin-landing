@@ -209,6 +209,11 @@
         stroke 260ms ease;
 }
 
+[data-hairline] .filled.leaf {
+    fill: var(--color-leaf);
+    stroke: var(--color-leaf-edge);
+}
+
 [data-hairline] .dot.accent {
     fill: var(--color-primary);
 }
@@ -228,6 +233,11 @@
 
 [data-hairline] .hairline-label.on {
     fill: var(--figure-ink-color);
+}
+
+[data-hairline] .hairline-label.hairline-tower {
+    font-size: 11px;
+    letter-spacing: 0.16em;
 }
 
 [data-hairline] .hairline-status {

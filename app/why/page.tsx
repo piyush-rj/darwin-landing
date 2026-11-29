@@ -1,27 +1,45 @@
 import type { Metadata } from "next";
 
-import LandingPageShell from "@/components/new-landing/LandingPageShell";
-import CompareSection from "@/components/new-landing/why/CompareSection";
-import LayersSection from "@/components/new-landing/why/LayersSection";
-import StoryScroll from "@/components/new-landing/why/StoryScroll";
-import WhyHero from "@/components/new-landing/why/WhyHero";
+import FloatingNavbar from "@/components/redesign/FloatingNavbar";
+import Footer from "@/components/redesign/Footer";
+import PerforatedEdge from "@/components/redesign/PerforatedEdge";
+import BacklogKindsSection from "@/components/why/BacklogKindsSection";
+import RulesSection from "@/components/why/RulesSection";
+import SelectionSection from "@/components/why/SelectionSection";
+import ThePileSection from "@/components/why/ThePileSection";
+import TrustSection from "@/components/why/TrustSection";
+import WhyHero from "@/components/why/WhyHero";
+import LenisProvider from "@/providers/LenisProvider";
 
 export const metadata: Metadata = {
     title: "Why Darwin · Darwin",
-    description:
-        "Every team carries a long tail of small issues that never make the sprint. Darwin works through them and hands each one back as a tested pull request.",
+    description: "Issues go in, pull requests come out. Why we built a board that empties itself.",
 };
 
 export default function WhyPage() {
     return (
-        <LandingPageShell
-            ctaTone="#F59E0B"
-            ctaText={"The backlog won't clear itself.\nDarwin clears it."}
-        >
-            <WhyHero />
-            <StoryScroll />
-            <LayersSection />
-            <CompareSection />
-        </LandingPageShell>
+        <LenisProvider>
+            <div className="landing-redesign w-full font-body text-stone-950">
+                <FloatingNavbar />
+                <main className="relative z-10 min-h-screen overflow-x-clip bg-paper">
+                    <WhyHero />
+                    <ThePileSection />
+                    <PerforatedEdge sides={["top", "bottom"]}>
+                        <TrustSection />
+                    </PerforatedEdge>
+                    <SelectionSection />
+                    <RulesSection />
+                    <PerforatedEdge sides={["top", "bottom"]}>
+                        <BacklogKindsSection />
+                    </PerforatedEdge>
+                    <div
+                        id="footer-reveal"
+                        aria-hidden
+                        className="pointer-events-none absolute bottom-0 h-px w-px"
+                    />
+                </main>
+                <Footer />
+            </div>
+        </LenisProvider>
     );
 }

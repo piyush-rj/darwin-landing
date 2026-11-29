@@ -26,6 +26,8 @@
     /* Accents. */
     --color-primary: #ab9ff2; /* brand purple */
     --color-primary-foreground: var(--color-ink);
+    --color-leaf: #2fb374;
+    --color-leaf-edge: #1b7f50;
     --color-matcha: #9bc24f; /* interaction accent: focus rings, success, toggles */
     --color-matcha-foreground: #14150c; /* text/icons on matcha fills */
     --color-brick: #6e1d1d; /* muted maroon: warning/error pill fills */
