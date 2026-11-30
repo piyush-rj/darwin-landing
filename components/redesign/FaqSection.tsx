@@ -7,7 +7,7 @@ import { useState } from "react";
 import { ChevronDownIcon } from "@/components/icons";
 import FadeIn from "@/components/new-landing/FadeIn";
 
-type Question = {
+export type Question = {
     question: string;
     answer: string;
 };
@@ -112,14 +112,20 @@ function QuestionRow({
     );
 }
 
-export default function FaqSection() {
+export default function FaqSection({
+    questions = QUESTIONS,
+    standalone = false,
+}: {
+    questions?: Question[];
+    standalone?: boolean;
+}) {
     const [open, setOpen] = useState<number | null>(OPEN_BY_DEFAULT);
 
     return (
         <section
             id="faq"
             aria-labelledby="faq-title"
-            className="w-full bg-cocoa px-4 pt-4 pb-24 text-parchment md:px-8 md:pt-6 md:pb-32"
+            className={`w-full bg-cocoa px-4 pb-24 text-parchment md:px-8 md:pb-32 ${standalone ? "pt-24 md:pt-32" : "pt-4 md:pt-6"}`}
         >
             <div className="mx-auto max-w-[720px]">
                 <FadeIn>
@@ -133,7 +139,7 @@ export default function FaqSection() {
 
                 <FadeIn delay={0.1} className="mt-8 md:mt-10">
                     <ol className="flex flex-col gap-2.5">
-                        {QUESTIONS.map((entry, index) => (
+                        {questions.map((entry, index) => (
                             <QuestionRow
                                 key={entry.question}
                                 entry={entry}

@@ -8,11 +8,13 @@ export default function FadeIn({
     children,
     delay = 0,
     y = 18,
+    amount = 0.3,
     className,
 }: {
     children: ReactNode;
     delay?: number;
     y?: number;
+    amount?: number;
     className?: string;
 }) {
     return (
@@ -21,7 +23,7 @@ export default function FadeIn({
                 className={className}
                 initial={{ opacity: 0, y }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.3 }}
+                viewport={{ once: true, amount }}
                 transition={{ duration: 0.7, delay, ease: [0.22, 1, 0.36, 1] }}
             >
                 {children}
