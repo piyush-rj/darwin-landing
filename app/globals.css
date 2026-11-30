@@ -257,6 +257,11 @@
     stroke-dasharray: 2 2;
 }
 
+.landing-redesign .perforated-page-ground {
+    background: linear-gradient(var(--color-paper), var(--color-paper)) top / 100% calc(100% - 14px)
+        no-repeat;
+}
+
 .landing-redesign {
     --color-primary: #3e63dd;
     --color-ring: #3e63dd;

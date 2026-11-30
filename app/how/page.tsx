@@ -22,12 +22,12 @@ export default function HowPage() {
         <LenisProvider>
             <div className="landing-redesign w-full font-body text-stone-950">
                 <FloatingNavbar />
-                <main className="relative z-10 min-h-screen overflow-x-clip bg-paper">
+                <main className="relative z-10 min-h-screen overflow-x-clip perforated-page-ground">
                     <HowHero />
                     <IssueJourneySection />
                     <BridgeSection />
                     <ControlsSection />
-                    <PerforatedEdge sides={["top", "bottom"]}>
+                    <PerforatedEdge sides={["top", "bottom"]} overFooter>
                         <ReviewSection />
                         <FaqSection />
                     </PerforatedEdge>

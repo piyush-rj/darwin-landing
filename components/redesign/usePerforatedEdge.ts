@@ -1,7 +1,7 @@
 import { type CSSProperties, useLayoutEffect, useMemo, useRef, useState } from "react";
 
 const WAVE_LENGTH = 15;
-const STRIP_DEPTH = 14;
+export const STRIP_DEPTH = 14;
 const STRIP_OVERHANG = 2;
 const STRIP_REACH = STRIP_DEPTH - STRIP_OVERHANG;
 
