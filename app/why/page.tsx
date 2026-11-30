@@ -3,12 +3,12 @@ import type { Metadata } from "next";
 import FloatingNavbar from "@/components/redesign/FloatingNavbar";
 import Footer from "@/components/redesign/Footer";
 import PerforatedEdge from "@/components/redesign/PerforatedEdge";
-import BacklogKindsSection from "@/components/why/BacklogKindsSection";
 import RulesSection from "@/components/why/RulesSection";
 import SelectionSection from "@/components/why/SelectionSection";
 import ThePileSection from "@/components/why/ThePileSection";
 import TrustSection from "@/components/why/TrustSection";
 import WhyHero from "@/components/why/WhyHero";
+import WorkflowSection from "@/components/why/WorkflowSection";
 import LenisProvider from "@/providers/LenisProvider";
 
 export const metadata: Metadata = {
@@ -21,7 +21,7 @@ export default function WhyPage() {
         <LenisProvider>
             <div className="landing-redesign w-full font-body text-stone-950">
                 <FloatingNavbar />
-                <main className="relative z-10 min-h-screen overflow-x-clip bg-paper">
+                <main className="relative z-10 min-h-screen overflow-x-clip perforated-page-ground">
                     <WhyHero />
                     <ThePileSection />
                     <PerforatedEdge sides={["top", "bottom"]}>
@@ -29,8 +29,8 @@ export default function WhyPage() {
                     </PerforatedEdge>
                     <SelectionSection />
                     <RulesSection />
-                    <PerforatedEdge sides={["top", "bottom"]}>
-                        <BacklogKindsSection />
+                    <PerforatedEdge sides={["top", "bottom"]} overFooter>
+                        <WorkflowSection />
                     </PerforatedEdge>
                     <div
                         id="footer-reveal"
