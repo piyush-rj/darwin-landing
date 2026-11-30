@@ -11,6 +11,7 @@ import WaitlistPill from "./WaitlistPill";
 const NAV_LINKS = [
     { label: "How it works", href: "/how" },
     { label: "Why Darwin", href: "/why" },
+    { label: "Pricing", href: "/pricing" },
     { label: "Team", href: "/team" },
 ];
 

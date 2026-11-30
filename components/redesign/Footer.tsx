@@ -10,6 +10,7 @@ const COLUMNS = [
         links: [
             { label: "How it works", href: "/how" },
             { label: "Why Darwin", href: "/why" },
+            { label: "Pricing", href: "/pricing" },
             { label: "Team", href: "/team" },
             { label: "Changelog", href: "/changelog" },
             { label: "Blog", href: "/blog" },
